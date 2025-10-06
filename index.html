@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پاورفیت - مکمل های ورزشی حرفه ای</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans Arabic', sans-serif;
+            background-color: #f8fafc;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        
+        .badge {
+            top: 10px;
+            right: 10px;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="text-right">
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2 space-x-reverse">
+                    <i class="fas fa-dumbbell text-2xl text-yellow-400"></i>
+                    <h1 class="text-xl font-bold">پاورفیت</h1>
+                </div>
+                
+                <!-- Search Bar -->
+                <div class="hidden md:flex flex-1 mx-8">
+                    <div class="relative w-full">
+                        <input type="text" placeholder="جستجوی محصولات..." class="w-full py-2 px-4 rounded-full text-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                        <button class="absolute left-0 top-0 h-full px-4 text-gray-600 hover:text-gray-800">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- User Actions -->
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <button class="relative p-2 rounded-full hover:bg-blue-900 transition">
+                        <i class="fas fa-heart text-lg"></i>
+                        <span class="absolute -top-1 -left-1 bg-yellow-400 text-blue-900 text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                    </button>
+                    <button class="relative p-2 rounded-full hover:bg-blue-900 transition">
+                        <i class="fas fa-shopping-cart text-lg"></i>
+                        <span class="absolute -top-1 -left-1 bg-yellow-400 text-blue-900 text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">5</span>
+                    </button>
+                    <button class="hidden md:flex items-center space-x-2 space-x-reverse hover:bg-blue-900 px-3 py-1 rounded-full transition">
+                        <i class="fas fa-user"></i>
+                        <span>حساب کاربری</span>
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2 rounded-full hover:bg-blue-900 transition">
+                    <i class="fas fa-bars text-lg"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Search -->
+            <div class="mt-3 md:hidden">
+                <div class="relative">
+                    <input type="text" placeholder="جستجوی محصولات..." class="w-full py-2 px-4 rounded-full text-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                    <button class="absolute left-0 top-0 h-full px-4 text-gray-600 hover:text-gray-800">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-10">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between py-3">
+                <div class="hidden md:flex items-center space-x-6 space-x-reverse">
+                    <a href="#" class="font-medium text-blue-900 hover:text-yellow-500 transition">خانه</a>
+                    <a href="#" class="font-medium text-gray-700 hover:text-yellow-500 transition">پروتئین</a>
+                    <a href="#" class="font-medium text-gray-700 hover:text-yellow-500 transition">گینر</a>
+                    <a href="#" class="font-medium text-gray-700 hover:text-yellow-500 transition">آمینو اسید</a>
+                    <a href="#" class="font-medium text-gray-700 hover:text-yellow-500 transition">پری ورک اوت</a>
+                    <a href="#" class="font-medium text-gray-700 hover:text-yellow-500 transition">ویتامین و مواد معدنی</a>
+                    <a href="#" class="font-medium text-gray-700 hover:text-yellow-500 transition">مقالات</a>
+                </div>
+                
+                <div class="flex items-center space-x-2 space-x-reverse">
+                    <span class="text-sm text-gray-600 hidden md:block">پشتیبانی:</span>
+                    <a href="tel:+989123456789" class="font-medium text-blue-900 hover:text-yellow-500 transition">09123456789</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-6">
+        <!-- Hero Section -->
+        <section class="gradient-bg rounded-xl text-white p-8 mb-8">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-6 md:mb-0">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">بهترین مکمل های ورزشی با کیفیت عالی</h2>
+                    <p class="text-lg mb-6">با محصولات اصل و اورجینال از برترین برندهای جهان به همراه ضمانت کیفیت و بازگشت وجه</p>
+                    <button class="bg-yellow-400 text-blue-900 font-bold py-2 px-6 rounded-full hover:bg-yellow-300 transition flex items-center space-x-2 space-x-reverse">
+                        <span>مشاهده محصولات</span>
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <img src="img/S2 (1).png" alt="مکمل های ورزشی" class="rounded-lg shadow-xl max-w-full h-auto">
+                </div>
+            </div>
+        </section>
+        
+        <!-- Categories -->
+        <section class="mb-10">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800 border-b pb-2">دسته بندی محصولات</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                <a href="#" class="bg-white rounded-lg shadow p-4 text-center hover:shadow-md transition flex flex-col items-center">
+                    <div class="bg-blue-100 p-3 rounded-full mb-2">
+                        <i class="fas fa-flask text-blue-700 text-xl"></i>
+                    </div>
+                    <span class="font-medium">پروتئین</span>
+                </a>
+                <a href="#" class="bg-white rounded-lg shadow p-4 text-center hover:shadow-md transition flex flex-col items-center">
+                    <div class="bg-green-100 p-3 rounded-full mb-2">
+                        <i class="fas fa-weight text-green-700 text-xl"></i>
+                    </div>
+                    <span class="font-medium">گینر</span>
+                </a>
+                <a href="#" class="bg-white rounded-lg shadow p-4 text-center hover:shadow-md transition flex flex-col items-center">
+                    <div class="bg-purple-100 p-3 rounded-full mb-2">
+                        <i class="fas fa-dna text-purple-700 text-xl"></i>
+                    </div>
+                    <span class="font-medium">آمینو اسید</span>
+                </a>
+                <a href="#" class="bg-white rounded-lg shadow p-4 text-center hover:shadow-md transition flex flex-col items-center">
+                    <div class="bg-red-100 p-3 rounded-full mb-2">
+                        <i class="fas fa-bolt text-red-700 text-xl"></i>
+                    </div>
+                    <span class="font-medium">پری ورک اوت</span>
+                </a>
+                <a href="#" class="bg-white rounded-lg shadow p-4 text-center hover:shadow-md transition flex flex-col items-center">
+                    <div class="bg-yellow-100 p-3 rounded-full mb-2">
+                        <i class="fas fa-pills text-yellow-700 text-xl"></i>
+                    </div>
+                    <span class="font-medium">ویتامین ها</span>
+                </a>
+                <a href="#" class="bg-white rounded-lg shadow p-4 text-center hover:shadow-md transition flex flex-col items-center">
+                    <div class="bg-indigo-100 p-3 rounded-full mb-2">
+                        <i class="fas fa-heartbeat text-indigo-700 text-xl"></i>
+                    </div>
+                    <span class="font-medium">مکمل های چربی سوز</span>
+                </a>
+            </div>
+        </section>
+        
+        <!-- Products Section -->
+        <section class="mb-10">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">محصولات پرفروش</h2>
+                <div class="flex items-center space-x-4 space-x-reverse mt-3 md:mt-0">
+                    <div class="relative">
+                        <select class="appearance-none bg-white border border-gray-300 rounded-full py-2 px-4 pr-8 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option>مرتب سازی بر اساس</option>
+                            <option>پرفروش ترین</option>
+                            <option>جدیدترین</option>
+                            <option>ارزان ترین</option>
+                            <option>گران ترین</option>
+                        </select>
+                        <div class="pointer-events-none absolute left-0 top-0 h-full flex items-center px-2 text-gray-700">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <button class="bg-blue-900 text-white p-2 rounded-full hover:bg-blue-800 transition">
+                        <i class="fas fa-sliders-h"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Filter Sidebar (Mobile) -->
+            <div class="fixed inset-0 bg-black bg-opacity-50 z-20 hidden" id="mobileFilter">
+                <div class="absolute right-0 top-0 h-full w-4/5 bg-white overflow-y-auto p-4">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-bold">فیلترها</h3>
+                        <button onclick="closeMobileFilter()" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-medium mb-2">برند</h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" class="rounded text-blue-600">
+                                <span>Optimum Nutrition</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" class="rounded text-blue-600">
+                                <span>MuscleTech</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" class="rounded text-blue-600">
+                                <span>BSN</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" class="rounded text-blue-600">
+                                <span>Dymatize</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-medium mb-2">محدوده قیمت</h4>
+                        <div class="flex items-center space-x-4 space-x-reverse">
+                            <input type="number" placeholder="حداقل" class="w-full border rounded-lg px-3 py-2">
+                            <span>تا</span>
+                            <input type="number" placeholder="حداکثر" class="w-full border rounded-lg px-3 py-2">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-medium mb-2">نوع محصول</h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" class="rounded text-blue-600">
+                                <span>پروتئین وی</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" class="rounded text-blue-600">
+                                <span>پروتئین کازیین</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" class="rounded text-blue-600">
+                                <span>پروتئین گیاهی</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-blue-900 text-white py-2 rounded-lg hover:bg-blue-800 transition">اعمال فیلترها</button>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row">
+                <!-- Filter Sidebar (Desktop) -->
+                <div class="hidden md:block md:w-1/4 lg:w-1/5 bg-white rounded-lg shadow p-4 h-fit mb-4 md:mb-0 md:ml-4">
+                    <h3 class="font-bold text-lg mb-4">فیلتر محصولات</h3>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-medium mb-2">برند</h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" class="rounded text-blue-600">
+                                <span>Optimum Nutrition</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" class="rounded text-blue-600">
+                                <span>MuscleTech</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" class="rounded text-blue-600">
+                                <span>BSN</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" class="rounded text-blue-600">
+                                <span>Dymatize</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" class="rounded text-blue-600">
+                                <span>Cellucor</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-medium mb-2">محدوده قیمت</h4>
+                        <div class="flex items-center space-x-4 space-x-reverse">
+                            <input type="number" placeholder="حداقل" class="w-full border rounded-lg px-3 py-2">
+                            <span>تا</span>
+                            <input type="number" placeholder="حداکثر" class="w-full border rounded-lg px-3 py-2">
+                        </div>
+                        <button class="w-full mt-2 bg-blue-100 text-blue-900 py-1 rounded-lg hover:bg-blue-200 transition">اعمال قیمت</button>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-medium mb-2">نوع محصول</h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" class="rounded text-blue-600">
+                                <span>پروتئین وی</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" class="rounded text-blue-600">
+                                <span>پروتئین کازیین</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" class="rounded text-blue-600">
+                                <span>پروتئین گیاهی</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" class="rounded text-blue-600">
+                                <span>گینر</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" class="rounded text-blue-600">
+                                <span>BCAA</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-medium mb-2">وزن</h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" class="rounded text-blue-600">
+                                <span>1 کیلوگرم</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" class="rounded text-blue-600">
+                                <span>2 کیلوگرم</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" class="rounded text-blue-600">
+                                <span>5 کیلوگرم</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" class="rounded text-blue-600">
+                                <span>10 کیلوگرم</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-blue-900 text-white py-2 rounded-lg hover:bg-blue-800 transition">اعمال فیلترها</button>
+                </div>
+                
+                <!-- Products Grid -->
+                <div class="md:w-3/4 lg:w-4/5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                        <!-- Product 1 -->
+                        <div class="product-card bg-white rounded-lg shadow overflow-hidden fade-in">
+                            <div class="relative">
+                                <img src="img/B (1).webp" alt="پروتئین وی" class="w-full h-48 object-cover">
+                                <div class="badge absolute bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">15% تخفیف</div>
+                            </div>
+                            <div class="p-4">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="font-bold text-gray-800">پروتئین وی اپتیموم نوتریشن</h3>
+                                    <div class="flex items-center text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <span class="text-gray-600 text-sm mr-1">4.8</span>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-3">پروتئین وی ایزوله 2 کیلویی طعم وانیل</p>
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <span class="text-gray-500 line-through text-sm">1,850,000 تومان</span>
+                                        <div class="font-bold text-blue-900">1,570,000 تومان</div>
+                                    </div>
+                                    <button class="bg-blue-900 text-white p-2 rounded-full hover:bg-blue-800 transition">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Product 2 -->
+                        <div class="product-card bg-white rounded-lg shadow overflow-hidden fade-in">
+                            <div class="relative">
+                                <img src="img/B (2).webp" alt="گینر" class="w-full h-48 object-cover">
+                                <div class="badge absolute bg-green-500 text-white text-xs font-bold px-2 py-1 rounded">جدید</div>
+                            </div>
+                            <div class="p-4">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="font-bold text-gray-800">گینر سیریوس ماس</h3>
+                                    <div class="flex items-center text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <span class="text-gray-600 text-sm mr-1">4.6</span>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-3">گینر پرکالری 5 کیلویی طعم شکلات</p>
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <span class="font-bold text-blue-900">2,450,000 تومان</span>
+                                    </div>
+                                    <button class="bg-blue-900 text-white p-2 rounded-full hover:bg-blue-800 transition">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Product 3 -->
+                        <div class="product-card bg-white rounded-lg shadow overflow-hidden fade-in">
+                            <div class="relative">
+                                <img src="img/B (3).webp" alt="آمینو اسید" class="w-full h-48 object-cover">
+                                <div class="badge absolute bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded">پرفروش</div>
+                            </div>
+                            <div class="p-4">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="font-bold text-gray-800">BCAA ماسل تک</h3>
+                                    <div class="flex items-center text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <span class="text-gray-600 text-sm mr-1">4.7</span>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-3">آمینو اسید شاخه دار 400 گرمی</p>
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <span class="font-bold text-blue-900">850,000 تومان</span>
+                                    </div>
+                                    <button class="bg-blue-900 text-white p-2 rounded-full hover:bg-blue-800 transition">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Product 4 -->
+                        <div class="product-card bg-white rounded-lg shadow overflow-hidden fade-in">
+                            <div class="relative">
+                                <img src="img/B (4).webp" alt="پری ورک اوت" class="w-full h-48 object-cover">
+                            </div>
+                            <div class="p-4">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="font-bold text-gray-800">پری ورک اوت سی 4</h3>
+                                    <div class="flex items-center text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <span class="text-gray-600 text-sm mr-1">4.9</span>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-3">انرژی زا و افزایش دهنده عملکرد 60 سروینگ</p>
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <span class="font-bold text-blue-900">1,250,000 تومان</span>
+                                    </div>
+                                    <button class="bg-blue-900 text-white p-2 rounded-full hover:bg-blue-800 transition">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Product 5 -->
+                        <div class="product-card bg-white rounded-lg shadow overflow-hidden fade-in">
+                            <div class="relative">
+                                <img src="img/B (5).webp" alt="کراتین" class="w-full h-48 object-cover">
+                                <div class="badge absolute bg-purple-500 text-white text-xs font-bold px-2 py-1 rounded">ویژه</div>
+                            </div>
+                            <div class="p-4">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="font-bold text-gray-800">کراتین مونوهیدرات</h3>
+                                    <div class="flex items-center text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <span class="text-gray-600 text-sm mr-1">4.8</span>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-3">کراتین خالص 300 گرمی</p>
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <span class="text-gray-500 line-through text-sm">650,000 تومان</span>
+                                        <div class="font-bold text-blue-900">550,000 تومان</div>
+                                    </div>
+                                    <button class="bg-blue-900 text-white p-2 rounded-full hover:bg-blue-800 transition">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Product 6 -->
+                        <div class="product-card bg-white rounded-lg shadow overflow-hidden fade-in">
+                            <div class="relative">
+                                <img src="img/B (6).webp" alt="ویتامین" class="w-full h-48 object-cover">
+                            </div>
+                            <div class="p-4">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="font-bold text-gray-800">مولتی ویتامین اپتیمن</h3>
+                                    <div class="flex items-center text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <span class="text-gray-600 text-sm mr-1">4.5</span>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-3">مولتی ویتامین کامل برای ورزشکاران</p>
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <span class="font-bold text-blue-900">720,000 تومان</span>
+                                    </div>
+                                    <button class="bg-blue-900 text-white p-2 rounded-full hover:bg-blue-800 transition">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Product 7 -->
+                        <div class="product-card bg-white rounded-lg shadow overflow-hidden fade-in">
+                            <div class="relative">
+                                <img src="img/B (7).webp" alt="چربی سوز" class="w-full h-48 object-cover">
+                                <div class="badge absolute bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded">پیشنهاد ویژه</div>
+                            </div>
+                            <div class="p-4">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="font-bold text-gray-800">چربی سوز هیدروکسی کات</h3>
+                                    <div class="flex items-center text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <span class="text-gray-600 text-sm mr-1">4.4</span>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-3">چربی سوز قوی 120 کپسول</p>
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <span class="font-bold text-blue-900">980,000 تومان</span>
+                                    </div>
+                                    <button class="bg-blue-900 text-white p-2 rounded-full hover:bg-blue-800 transition">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Product 8 -->
+                        <div class="product-card bg-white rounded-lg shadow overflow-hidden fade-in">
+                            <div class="relative">
+                                <img src="img/B (8).webp" alt="پروتئین گیاهی" class="w-full h-48 object-cover">
+                            </div>
+                            <div class="p-4">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="font-bold text-gray-800">پروتئین گیاهی سویا</h3>
+                                    <div class="flex items-center text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <span class="text-gray-600 text-sm mr-1">4.3</span>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-3">پروتئین گیاهی 1 کیلویی طعم شکلات</p>
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <span class="font-bold text-blue-900">1,150,000 تومان</span>
+                                    </div>
+                                    <button class="bg-blue-900 text-white p-2 rounded-full hover:bg-blue-800 transition">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div class="mt-8 flex justify-center">
+                        <nav class="flex items-center space-x-2 space-x-reverse">
+                            <button class="px-3 py-1 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-100">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                            <button class="px-3 py-1 rounded-full bg-blue-900 text-white">1</button>
+                            <button class="px-3 py-1 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-100">2</button>
+                            <button class="px-3 py-1 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-100">3</button>
+                            <span class="px-2">...</span>
+                            <button class="px-3 py-1 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-100">8</button>
+                            <button class="px-3 py-1 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-100">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Features -->
+        <section class="mb-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow p-6 flex items-center space-x-4 space-x-reverse">
+                    <div class="text-blue-900 text-3xl">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1">ضمانت اصالت کالا</h3>
+                        <p class="text-gray-600 text-sm">تمامی محصولات دارای ضمانت اصالت و کیفیت هستند</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6 flex items-center space-x-4 space-x-reverse">
+                    <div class="text-blue-900 text-3xl">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1">ارسال سریع</h3>
+                        <p class="text-gray-600 text-sm">ارسال به تمام نقاط کشور در کمترین زمان ممکن</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6 flex items-center space-x-4 space-x-reverse">
+                    <div class="text-blue-900 text-3xl">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1">پشتیبانی 24 ساعته</h3>
+                        <p class="text-gray-600 text-sm">پشتیبانی تلفنی و آنلاین در تمام ساعات روز</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Brands -->
+        <section class="mb-10">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800 border-b pb-2">برندهای معتبر</h2>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-6">
+                    <div class="flex items-center justify-center p-4 border rounded-lg hover:shadow-md transition">
+                        <img src="img/S2 (1).png" alt="Optimum Nutrition" class="h-10 object-contain">
+                    </div>
+                    <div class="flex items-center justify-center p-4 border rounded-lg hover:shadow-md transition">
+                        <img src="img/S2 (1).png" alt="MuscleTech" class="h-10 object-contain">
+                    </div>
+                    <div class="flex items-center justify-center p-4 border rounded-lg hover:shadow-md transition">
+                        <img src="img/S2 (1).png" alt="BSN" class="h-10 object-contain">
+                    </div>
+                    <div class="flex items-center justify-center p-4 border rounded-lg hover:shadow-md transition">
+                        <img src="img/S2 (1).png" alt="Dymatize" class="h-10 object-contain">
+                    </div>
+                    <div class="flex items-center justify-center p-4 border rounded-lg hover:shadow-md transition">
+                        <img src="img/S2 (1).png" alt="Cellucor" class="h-10 object-contain">
+                    </div>
+                    <div class="flex items-center justify-center p-4 border rounded-lg hover:shadow-md transition">
+                        <img src="img/S2 (1).png" alt="MusclePharm" class="h-10 object-contain">
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Blog Section -->
+        <section class="mb-10">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800 border-b pb-2">مقالات آموزشی</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow overflow-hidden hover:shadow-md transition">
+                    <img src="img/S2 (2).png" alt="مقاله ورزشی" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <span class="text-sm text-blue-900 font-medium">تغذیه ورزشی</span>
+                        <h3 class="font-bold text-lg my-2">بهترین زمان مصرف پروتئین وی برای عضله سازی</h3>
+                        <p class="text-gray-600 text-sm mb-3">در این مقاله به بررسی بهترین زمان مصرف پروتئین وی برای حداکثر عضله سازی می پردازیم...</p>
+                        <a href="#" class="text-blue-900 text-sm font-medium flex items-center space-x-2 space-x-reverse">
+                            <span>مطالعه بیشتر</span>
+                            <i class="fas fa-arrow-left"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow overflow-hidden hover:shadow-md transition">
+                    <img src="img/S2 (3).png" alt="مقاله ورزشی" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <span class="text-sm text-blue-900 font-medium">تمرینات ورزشی</span>
+                        <h3 class="font-bold text-lg my-2">برنامه تمرینی 8 هفته ای برای حجم خشک</h3>
+                        <p class="text-gray-600 text-sm mb-3">یک برنامه تمرینی اصولی برای کسانی که به دنبال حجم خشک و بدون چربی هستند...</p>
+                        <a href="#" class="text-blue-900 text-sm font-medium flex items-center space-x-2 space-x-reverse">
+                            <span>مطالعه بیشتر</span>
+                            <i class="fas fa-arrow-left"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow overflow-hidden hover:shadow-md transition">
+                    <img src="img/S2 (4).png" alt="مقاله ورزشی" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <span class="text-sm text-blue-900 font-medium">مکمل شناسی</span>
+                        <h3 class="font-bold text-lg my-2">مقایسه انواع پروتئین: وی، کازیین و گیاهی</h3>
+                        <p class="text-gray-600 text-sm mb-3">بررسی تفاوت ها، مزایا و معایب انواع پروتئین های موجود در بازار...</p>
+                        <a href="#" class="text-blue-900 text-sm font-medium flex items-center space-x-2 space-x-reverse">
+                            <span>مطالعه بیشتر</span>
+                            <i class="fas fa-arrow-left"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Newsletter -->
+        <section class="gradient-bg rounded-xl text-white p-8 mb-10">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="mb-6 md:mb-0">
+                    <h2 class="text-2xl font-bold mb-2">عضویت در خبرنامه</h2>
+                    <p class="opacity-90">با عضویت در خبرنامه از جدیدترین محصولات و تخفیف ها با خبر شوید</p>
+                </div>
+                <div class="flex w-full md:w-auto">
+                    <input type="email" placeholder="آدرس ایمیل شما" class="py-3 px-4 rounded-r-full w-full md:w-64 text-gray-800 focus:outline-none">
+                    <button class="bg-yellow-400 text-blue-900 font-bold py-3 px-6 rounded-l-full hover:bg-yellow-300 transition">
+                        عضویت
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-10">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-lg font-bold mb-4 flex items-center space-x-2 space-x-reverse">
+                        <i class="fas fa-dumbbell text-yellow-400"></i>
+                        <span>پاورفیت</span>
+                    </h3>
+                    <p class="text-gray-400 mb-4">فروشگاه تخصصی مکمل های ورزشی و تغذیه با ارائه محصولات اصل و اورجینال از برترین برندهای جهان</p>
+                    <div class="flex space-x-4 space-x-reverse">
+                        <a href="#" class="text-gray-400 hover:text-yellow-400 transition">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-yellow-400 transition">
+                            <i class="fab fa-telegram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-yellow-400 transition">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">دسترسی سریع</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400 transition">خانه</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400 transition">محصولات</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400 transition">مقالات</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400 transition">درباره ما</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400 transition">تماس با ما</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">خدمات مشتریان</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400 transition">پرسش های متداول</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400 transition">رویه بازگرداندن کالا</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400 transition">شرایط و قوانین</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400 transition">حریم خصوصی</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">تماس با ما</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center space-x-2 space-x-reverse text-gray-400">
+                            <i class="fas fa-map-marker-alt text-yellow-400"></i>
+                            <span>تهران، خیابان آزادی، پلاک 123</span>
+                        </li>
+                        <li class="flex items-center space-x-2 space-x-reverse text-gray-400">
+                            <i class="fas fa-phone text-yellow-400"></i>
+                            <span>021-12345678</span>
+                        </li>
+                        <li class="flex items-center space-x-2 space-x-reverse text-gray-400">
+                            <i class="fas fa-mobile-alt text-yellow-400"></i>
+                            <span>09123456789</span>
+                        </li>
+                        <li class="flex items-center space-x-2 space-x-reverse text-gray-400">
+                            <i class="fas fa-envelope text-yellow-400"></i>
+                            <span>info@powerfit.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 py-6">
+                <div class="flex flex-col md:flex-row items-center justify-between">
+                    <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2023 پاورفیت. تمامی حقوق محفوظ است.</p>
+                    <!--<div class="flex items-center space-x-4 space-x-reverse">
+                        <img src="https://via.placeholder.com/50x30" alt="Payment" class="h-8">
+                        <img src="https://via.placeholder.com/50x30" alt="Payment" class="h-8">
+                        <img src="https://via.placeholder.com/50x30" alt="Payment" class="h-8">
+                        <img src="https://via.placeholder.com/50x30" alt="Payment" class="h-8">
+                    </div>-->
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Mobile Bottom Navigation -->
+    <div class="md:hidden fixed bottom-0 left-0 right-0 bg-white shadow-lg z-20">
+        <div class="flex justify-around py-3">
+            <a href="#" class="flex flex-col items-center text-blue-900">
+                <i class="fas fa-home text-lg"></i>
+                <span class="text-xs mt-1">خانه</span>
+            </a>
+            <a href="#" class="flex flex-col items-center text-gray-600">
+                <i class="fas fa-list text-lg"></i>
+                <span class="text-xs mt-1">دسته بندی</span>
+            </a>
+            <a href="#" class="flex flex-col items-center text-gray-600 relative">
+                <i class="fas fa-shopping-cart text-lg"></i>
+                <span class="absolute -top-1 -right-2 bg-yellow-400 text-blue-900 text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">5</span>
+                <span class="text-xs mt-1">سبد خرید</span>
+            </a>
+            <a href="#" class="flex flex-col items-center text-gray-600">
+                <i class="fas fa-user text-lg"></i>
+                <span class="text-xs mt-1">حساب کاربری</span>
+            </a>
+        </div>
+    </div>
+    
+    <script>
+        // Mobile filter toggle
+        function openMobileFilter() {
+            document.getElementById('mobileFilter').classList.remove('hidden');
+        }
+        
+        function closeMobileFilter() {
+            document.getElementById('mobileFilter').classList.add('hidden');
+        }
+        
+        // Initialize mobile filter button
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButton = document.querySelector('button.bg-blue-900');
+            if (window.innerWidth < 768) {
+                filterButton.addEventListener('click', openMobileFilter);
+            }
+        });
+        
+        // Responsive adjustments
+        window.addEventListener('resize', function() {
+            const filterButton = document.querySelector('button.bg-blue-900');
+            if (window.innerWidth < 768) {
+                filterButton.addEventListener('click', openMobileFilter);
+            } else {
+                filterButton.removeEventListener('click', openMobileFilter);
+            }
+        });
+        
+        // Product search functionality
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('keyup', function(e) {
+            if (e.key === 'Enter') {
+                const searchTerm = this.value.toLowerCase();
+                const products = document.querySelectorAll('.product-card');
+                
+                products.forEach(product => {
+                    const title = product.querySelector('h3').textContent.toLowerCase();
+                    const desc = product.querySelector('p').textContent.toLowerCase();
+                    
+                    if (title.includes(searchTerm) || desc.includes(searchTerm)) {
+                        product.style.display = 'block';
+                        product.classList.add('fade-in');
+                    } else {
+                        product.style.display = 'none';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
